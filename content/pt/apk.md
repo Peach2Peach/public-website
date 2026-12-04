@@ -24,6 +24,8 @@ Recomendamos baixar a versão ARM64 para Android 8.0 e superior.
 
 <img src="/icons/appstore-QRcode.png" width="350" alt="QR code to download the Peach Bitcoin iOS app from the App Store">
 
+A Peach só oferece suporte para iPhones com a versão mais recente do iOS.
+
 :::buttons
 [Baixar para iOS](https://apps.apple.com/es/app/peach-bitcoin-wallet/id6759166906)
 :::
