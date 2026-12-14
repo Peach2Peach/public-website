@@ -4,7 +4,7 @@ template: text
 
 # Terms & Conditions
 
-These Service Terms were the last updated on **July 1st, 2026**
+These Service Terms were the last updated on **December 11th, 2026**
 
 ## Legal Highlights
 
@@ -38,7 +38,7 @@ By "you", we mean any Peach accountholder and/or user of our services and produc
 Peach is a non-custodial peer-to-peer marketplace (native mobile application) that facilitates the connection of two persons in order to purchase and sale bitcoin (BTC). Peach provides the following services:
 
 - a mobile application available to download for free from the App Store and the Google Play Store
-- the infrastructure for a safe trade with a 2-out-of-2 multi signature escrow solution between Peach and the Seller
+- the infrastructure for a safe trade with a Bitcoin escrow script. Depending on the trade, the escrow is controlled by the Seller, or jointly by the Buyer and the Seller (2-of-2 multi-signature), with dispute paths that Peach can unlock for the winner of a dispute
 - a customer support and dispute management service with a Peach mediator employee to arbitrate and settle dispute between users
 
 Peach only facilitates a marketplace for people to exchange bitcoin between themselves. Peach is not a bitcoin exchange, and **does not purchase bitcoin from or sell bitcoin to its users**.
@@ -85,6 +85,8 @@ When you create an account, a private and public keypair is created on your devi
 
 When a match is made (see sections 4, 5 and 6) the respective keys of the buyer and the seller are used to create a symmetrical key. This symmetrical key is used to encrypt communications between the involved parties for this specific contract/trade. As such, we cannot read your communications with another user, unless you or your counterparty gives us the symmetrical key to decrypt these communications by raising a dispute as described in section 10.
 
+The keys that control an escrow are derived on your mobile device from your wallet's seed phrase and never leave it. Escrow signatures can only be made in the Peach mobile app; when you use Peach on desktop, these steps are confirmed in the mobile app. Some data needed to sign (such as a one-time signing value) is stored on Peach's servers, encrypted with a key only your device can derive. If you lose your seed phrase or your device, you may be unable to sign, and the escrow can then only be settled through the dispute process described in section 10.
+
 ## 4. Creating Offers
 
 Peach users may create offers to buy or sell sats in exchange for a currency of their choice. The Buyer or the Seller can set the conditions of the trade:
@@ -98,7 +100,9 @@ The payment details can not change from the time an offer was published and at t
 
 To make the sell offer available, the Seller will fund the escrow. The escrow needs to be funded within seven (7) days. If there is no (confirmed) transaction to the escrow within that time period, the escrow will be closed, and any transactions done to it will be refunded to the original sending address, should any transactions have been made.
 
-The Seller will be charged a fee by the Bitcoin network to fund an escrow as any standard Bitcoin transaction. Cancelling a sell offer will again result in the Bitcoin network charging a fee. When a Peach escrow is released (to Buyer or Seller) the fee is calculated automatically based on the mempool dynamics.
+When an escrow is created after a trade has been agreed (for example when selling to a buy offer), it must be funded within one (1) hour for instant trades and twelve (12) hours otherwise, or the trade is cancelled. Bitcoin sent to an escrow address outside of these conditions is at the sender's own risk, as described in section 15.
+
+The Seller will be charged a fee by the Bitcoin network to fund an escrow as any standard Bitcoin transaction. Cancelling a sell offer will again result in the Bitcoin network charging a fee. When a Peach escrow is released (to Buyer or Seller) the fee is calculated automatically based on the mempool dynamics. For trades with a jointly controlled escrow, the Seller fixes the release fee rate when creating the escrow, up to a maximum of 100 sat/vB. The mining fee is deducted from the amount the Buyer receives.
 
 The Buyer will provide a Bitcoin address to which they can receive Bitcoin, should this buy offer result in a trade. This address can be automatically provided by the built-in Peach wallet, or the buyer can provide an address from an external wallet.
 
@@ -138,7 +142,7 @@ The Buyer is responsible to assure that the amount and currency requested by the
 
 We do not have any bank accounts that hold users' funds, nor do we facilitate or escrow any local currency payments between Buyers and Sellers.
 
-Bitcoin trades are conducted via the Bitcoin network, which we cannot and do not control. When a Seller sends BTC to fund a sell offer, the Seller transfers BTC directly to an escrow script on the public Bitcoin blockchain. The escrow transaction output can only be redeemed by the Buyer or Seller. Peach cannot access BTC held in escrow as per the code of the Bitcoin escrow script.
+Bitcoin trades are conducted via the Bitcoin network, which we cannot and do not control. When a Seller sends BTC to fund a sell offer, the Seller transfers BTC directly to an escrow script on the public Bitcoin blockchain. The escrow transaction output can only be redeemed by the Buyer or the Seller. Peach cannot access BTC held in escrow as per the code of the Bitcoin escrow script: Peach cannot spend it, alone or together with any one party. For jointly controlled escrows, Peach holds an encrypted dispute key for each party, and only reveals the key that allows one party to spend the escrow on its own: to the winner of a dispute, or to the Seller when a trade is cancelled with no dispute open, as described in sections 8 and 10.
 
 ## 7. Communication between parties
 
@@ -161,10 +165,12 @@ Once the Traders match their offers, the trade should proceed in accordance with
 - The Buyer makes the payment in the matched currency and payment method, from the payment details previolusly provided in the app,
 - the Buyer claims the payment is made by pressing the Payment Made button,
 - once the payment is received in full, the Seller confirms this by clicking the confirm payment button,
-- the bitcoin is then automatically released from the escrow and sent to the Bitcoin address that the Buyer indicated in their Buy Offer,
+- the bitcoin is then released from the escrow and sent to the Bitcoin address that the Buyer provided, minus the Peach fee (see section 11) and the mining fee,
 - both users rate their counterparty
 
-If the Buyer does not claim that the payment is made within the defined time period, the escrow may be cancelled by the Seller. The Buyer may cancel the escrow at any time.
+For trades with a jointly controlled escrow, the release must be signed by both parties in the Peach mobile app: by the Buyer when marking the payment as made, and by the Seller when confirming the payment.
+
+If the Buyer does not claim that the payment is made within the defined time period, the escrow may be cancelled by the Seller. The Buyer may cancel the escrow at any time. When a trade is cancelled, the Seller is refunded from the escrow without a Peach fee, unless a dispute is open or has been won by the Buyer.
 
 Sales between Buyers and Sellers are subject to:
 
@@ -200,7 +206,12 @@ The party that opens a dispute will share their digital signature with Peach, al
 
 By using the Peach application, you agree that, in case a dispute is raised, Peach gains access to your conversation and all other information required, including the payment details for the disputed contract by Peach to resolve the dispute. You agree to provide any evidence of payment or proof that payment has not been received correctly by showing the overview for the matched Payment method, for the period in which the payment was claimed to be made.
 
-Peach will determine a winner of the dispute at its own discretion, based on the evidence provided by both parties. The escrow will be released to this party after at most 30 days.
+Peach will determine a winner of the dispute at its own discretion, based on the evidence provided by both parties. Peach will then release the escrow to this party or, for jointly controlled escrows, give this party the key that lets them withdraw the escrow from the Peach mobile app. The winning party must complete this step themselves.
+
+How a dispute outcome is enforced depends on the type of escrow:
+
+- **Seller-controlled escrow** (sell offers): only the Seller's key can move the funds, and Peach holds no key. If the Seller wins, the Seller keeps or recovers the funds. If the Buyer wins, Peach cannot move the bitcoin to the Buyer: Peach can only instruct the Seller to release it and, if the Seller refuses, apply the measures described in section 13. By trading against a seller-controlled escrow, the Buyer accepts this risk.
+- **Jointly controlled escrow** (trades on buy offers): if the Buyer wins, Peach reveals the Seller's dispute key to the Buyer, who can then withdraw the escrow alone from the Peach mobile app, minus the Peach fee and the mining fee. If the Seller wins, the Seller is refunded through the Seller's dispute path, without a Peach fee. In neither case can Peach move the funds itself or send them anywhere else. The Seller cannot get a refund while a dispute is open or after the Buyer has won one.
 
 Parties must respond to Peach' requests for information promptly, **at most within 24 hours**. If a party does not respond to a request within this timeframe, Peach may decide at any point to resolve the dispute in favor of the other party.
 
@@ -222,9 +233,7 @@ The following rules are enforced by professional dispute mediators with fairness
 
 ## 11. Peach fees
 
-Any contract successfully finished through the Peach platform will be subject to a fee; 2% of the total amount sent out of the escrow will be sent to a bitcoin address controlled by Peach. The remaining funds will be sent to the address indicated by the Buyer, minus any bitcoin transaction fees.
-
-By default, release transactions are processed in batch every 24 hours. You can opt-out and get released immediately by paying 41 * half Hour Fee as shown on mempool.space.
+Any contract successfully finished through the Peach platform will be subject to a fee; 2% of the total amount sent out of the escrow will be sent to a bitcoin address controlled by Peach. The remaining funds will be sent to the address indicated by the Buyer, minus any bitcoin transaction fees. The same fee applies when the Buyer withdraws the escrow after winning a dispute. Refunds to the Seller carry no Peach fee.
 
 ## 12. Taxes
 
@@ -257,13 +266,22 @@ By using any of our services or products, the user warrants that this use is in 
 
 Bitcoin transfers are irreversible. If a user sends bitcoin to an incorrect address or otherwise makes a mistake in transfering funds over the bitcoin network, they, nor Peach, can reverse the transaction, and the funds will be lost. As such, **the user assumes full responsibility for any transfers made via the Peach platform**.
 
+Each escrow address is meant to be funded once, with exactly the amount of the trade, during the funding window. Peach takes no responsibility for bitcoin sent to an escrow address at any other time, for example:
+
+- after the trade has finished
+- after the trade or offer was cancelled or expired
+- as an additional payment to an escrow that is already funded
+- in an amount different from the one requested
+
+Such funds may not be spendable by the normal release or refund. Peach may, at its discretion, assist the users involved to recover them, but cannot guarantee that they can be recovered.
+
 ## 16. Disclaimer of warranties
 
 Peach is only a matchmaking service, and, to the maximum extent permissible by law, is not responsible for any actions of its users. This includes, without limitation, representations by any users regarding funds (bitcoin or local currency) having been transferred or any claims of ownership of funds.
 
 To the maximum extent permitted by law, Peach does not guarantee the quality or fitness for purpose of its services. Our services and products are provided on an "as is" and "as available" basis and their use is at the user's sole risk. Although we strive to make our services available at all times, we do not make any claims as to the availability of the services.
 
-To the maximum extent permitted by law, we make no guarantees to the safety, reliability, availability or longevity of any of the data we store. The user's private data will be stored locally on their own phone, while the publically available data (e.g. buy or sell offers) will be stored on the Peach servers. The user is solely responsible for their own data.
+To the maximum extent permitted by law, we make no guarantees to the safety, reliability, availability or longevity of any of the data we store. The user's private data will be stored locally on their own phone, while the publically available data (e.g. buy or sell offers) will be stored on the Peach servers. The user is solely responsible for their own data. Peach is not liable for any loss caused by a user losing their seed phrase or device, or failing to sign an escrow transaction in time.
 
 ## 17. Third party integrations
 

@@ -86,6 +86,13 @@
     line-height: 1.55;
     opacity: var(--opacity-text);
   }
+
+  & .trading-popup-button {
+    width: fit-content;
+    margin: var(--space-l) auto 0;
+    white-space: normal;
+    text-align: center;
+  }
 }
 
 .trading-popup-close {

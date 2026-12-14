@@ -314,6 +314,8 @@ html(lang=lang)
         button.trading-popup-close#trading-popup-close(type="button" aria-label="Close") ×
         h2#trading-popup-title= i18n("tradingConditionsUpdate.title", lang)
         .trading-popup-text !{i18n('tradingConditionsUpdate.text', lang)}
+        //- the translated terms pages are stubs that point to the English one
+        a.button.button--primary.trading-popup-button(href=getUrl("/terms-and-conditions/", "en")) !{i18n('tradingConditionsUpdate.button', lang)}
 
     script(src=assetPath("/js/main.js"))
 
