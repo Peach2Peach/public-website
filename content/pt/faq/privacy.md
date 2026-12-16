@@ -39,7 +39,7 @@ Siga estas etapas para verificar se o APK que você baixou é o APK real do Peac
 
 - Baixe o APK que você deseja instalar no site, juntamente com a assinatura e o manifesto (tudo pode ser encontrado em https://peachbitcoin.com/apk)
 
-- Baixe a chave PGP do Peach em https://keys.openpgp.org/vks/v1/by-fingerprint/E970EDB410C8E84198F141584AD3CE3043D8CD1B (também pode ser encontrada em nosso site)
+- Baixe a chave PGP do Peach em https://keys.openpgp.org/vks/v1/by-fingerprint/48339A19645E2E53488E0E5479E1B270FACD1BD2 (também pode ser encontrada em nosso site)
 
 - Gere a soma de verificação do arquivo APK que você baixou e compare-a com a soma de verificação no manifesto.
 
@@ -63,7 +63,7 @@ Se compararmos com o que está no manifesto-peach.txt, veremos que é o mesmo.
 gpg --import PGP-peach.asc
 ```
 
-(assegure-se de substituir PGP-peach.asc pelo nome correto do arquivo, geralmente será E970EDB410C8E84198F141584AD3CE3043D8CD1B.asc)
+(assegure-se de substituir PGP-peach.asc pelo nome correto do arquivo, geralmente será 48339A19645E2E53488E0E5479E1B270FACD1BD2.asc)
 
 - Verifique as assinaturas que você baixou anteriormente com o seguinte comando:
 

@@ -4,8 +4,8 @@
 
 - [Peach-Signatur]($apkSignaturesUrl$)
 - [SHA256-Prüfsummen]($apkChecksumsUrl$)
-- Unser [PGP-Key](https://keys.openpgp.org/vks/v1/by-fingerprint/E970EDB410C8E84198F141584AD3CE3043D8CD1B) fingerprint:<br>
-  `E970 EDB4 10C8 E841 98F1  4158 4AD3 CE30 43D8 CD1B`.
+- Unser [PGP-Key](https://keys.openpgp.org/vks/v1/by-fingerprint/48339A19645E2E53488E0E5479E1B270FACD1BD2) fingerprint:<br>
+  `4833 9A19 645E 2E53 488E  0E54 79E1 B270 FACD 1BD2`.
 
 <img src="/icons/qrcode_android.png" width="350" alt="QR code to download the Peach Bitcoin Android APK">
 

@@ -39,7 +39,7 @@ Follow this steps to verify that the APK you downloaded is the real Peach APK:
 
 - Download the APK you want to install from the website, as well as the signature and manifest (everything can be found in https://peachbitcoin.com/apk)
 
-- Download Peach PGP key https://keys.openpgp.org/vks/v1/by-fingerprint/E970EDB410C8E84198F141584AD3CE3043D8CD1B (can be found in our website also)
+- Download Peach PGP key https://keys.openpgp.org/vks/v1/by-fingerprint/48339A19645E2E53488E0E5479E1B270FACD1BD2 (can be found in our website also)
 
 - Generate the checksum of the APK file you’ve downloaded and compare them with the checksum on the manifest.
 
@@ -63,7 +63,7 @@ If we compare it to the one found in the manifest-peach.txt we can see it is the
 gpg --import PGP-peach.asc
 ```
 
-(make sure to substitute PGP-peach.asc for the correct file name, usually it will be E970EDB410C8E84198F141584AD3CE3043D8CD1B.asc)
+(make sure to substitute PGP-peach.asc for the correct file name, usually it will be 48339A19645E2E53488E0E5479E1B270FACD1BD2.asc)
 
 - Verify the signatures that you previously downloaded with the following command:
 

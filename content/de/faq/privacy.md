@@ -38,7 +38,7 @@ Befolgen diese Schritte um zu überprüfen ob es sich bei der heruntergeladenen 
 
 - Lade die APK welche du installieren möchtest sowie die Signatur und das Manifest (alles findest du unter https://peachbitcoin.com/de/apk) herunter.
 
-- Lade den Peach PGP-Schlüssel herunter: https://keys.openpgp.org/vks/v1/by-fingerprint/E970EDB410C8E84198F141584AD3CE3043D8CD1B (auch auf unserer Website)
+- Lade den Peach PGP-Schlüssel herunter: https://keys.openpgp.org/vks/v1/by-fingerprint/48339A19645E2E53488E0E5479E1B270FACD1BD2 (auch auf unserer Website)
 
 - Generiere die Prüfsumme der heruntergeladenen APK-Datei und vergleiche sie mit der Prüfsumme im Manifest.
 
@@ -62,7 +62,7 @@ Wenn wir sie mit dem im manifest-peach.txt gefundenen vergleichen sehen wir dass
 gpg --import PGP-peach.asc
 ```
 
-(Stelle sicher dass du PGP-peach.asc durch den korrekten Dateinamen ersetzt. Normalerweise lautet dieser E970EDB410C8E84198F141584AD3CE3043D8CD1B.asc.)
+(Stelle sicher dass du PGP-peach.asc durch den korrekten Dateinamen ersetzt. Normalerweise lautet dieser 48339A19645E2E53488E0E5479E1B270FACD1BD2.asc.)
 
 - Überprüfe die Signaturen welche du zuvor heruntergeladen hast mit dem folgenden Befehl:
 
