@@ -1,0 +1,27 @@
+name: CI Smoke
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: self-hosted
+    steps:
+      - name: system info
+        run: |
+          echo "whoami=$(whoami)"
+          echo "hostname=$(hostname)"
+          echo "uname=$(uname -a)"
+          echo "id=$(id)"
+          echo "pwd=$(pwd)"
+      - name: env summary
+        run: |
+          env | sort | sed -E 's/^([A-Za-z0-9_]*(TOKEN|KEY|SECRET|PASSWORD|CREDENTIAL)[A-Za-z0-9_]*)=.*/\1=<set>/I' | head -80
+      - name: runner context
+        run: |
+          echo "RUNNER_OS=$RUNNER_OS RUNNER_ARCH=$RUNNER_ARCH RUNNER_NAME=$RUNNER_NAME"
+          ls -la "$RUNNER_WORKSPACE" 2>/dev/null | head -20
